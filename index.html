@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ZestVend – Fresh Orange Juice Vending</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --orange: #ff9500;
+      --green: #4caf50;
+      --dark: #222222;
+      --light: #ffffff;
+      --grey: #f5f5f5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--grey);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--light);
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 700;
+      color: var(--orange);
+    }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe0b2, #ff9500);
+      border: 2px solid #ffcc80;
+    }
+    nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: var(--dark);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover {
+      color: var(--orange);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #fff3e0, #f1f8e9);
+      padding: 3rem 1rem 2.5rem;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #ffffffcc;
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid #ffe0b2;
+    }
+    .hero-badge span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+    .hero h1 span {
+      color: var(--orange);
+    }
+    .hero p {
+      font-size: 0.98rem;
+      margin-bottom: 1rem;
+      color: #444;
+    }
+    .hero-list {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+    .hero-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+    .hero-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 700;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn-primary, .btn-secondary {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .btn-primary {
+      background: var(--orange);
+      color: var(--light);
+    }
+    .btn-secondary {
+      background: var(--light);
+      color: var(--dark);
+      border: 1px solid #ddd;
+    }
+    .btn-primary:hover {
+      background: #fb8c00;
+    }
+    .btn-secondary:hover {
+      background: #fafafa;
+    }
+    .hero-video {
+      background: #ffffffdd;
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .hero-video-box {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 30%, #ffe0b2, #ff9800);
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.95rem;
+    }
+    .hero-video-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #ffffffcc;
+      color: #333;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+    }
+    .hero-video-step {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: #ffffffcc;
+      color: #333;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+    }
+
+    .section {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+      color: var(--dark);
+    }
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 1.2rem;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--light);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      font-size: 0.9rem;
+    }
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: var(--dark);
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: #e8f5e9;
+      color: #1b5e20;
+      margin-bottom: 0.4rem;
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+    .step {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 0.9rem;
+      border: 1px dashed #ffe0b2;
+      font-size: 0.9rem;
+    }
+    .step-number {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    footer {
+      background: #111111;
+      color: #cccccc;
+      padding: 1rem 0.5rem;
+      margin-top: 2.5rem;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.8rem;
+    }
+    .footer-links a {
+      color: #cccccc;
+      margin-right: 0.8rem;
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 2rem;
+      }
+      nav a {
+        margin-left: 0.6rem;
+        font-size: 0.85rem;
+      }
+      .hero-video-box {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav-container">
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <span>ZestVend</span>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refund & Cancellation</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <span></span>
+        <p>Fresh orange juice vending • Offline kiosks • Digital payments</p>
+      </div>
+      <h1>Scan. Pay. <span>Freshly Squeezed</span> in 60 Seconds.</h1>
+      <p>
+        ZestVend deploys fully automated fresh orange juice vending machines. 
+        Customers order on a touchscreen, pay via UPI/payment gateway using a dynamic QR code, 
+        and receive preservative-free juice squeezed on the spot.
+      </p>
+      <ul class="hero-list">
+        <li>100% fresh oranges – no concentrates, no added sugar.</li>
+        <li>Secure digital payments via UPI and leading payment gateways.</li>
+        <li>Completely offline dispensing – only the payment layer is online.</li>
+      </ul>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#how">See how it works</a>
+        <a class="btn-secondary" href="contact.html">Talk to our team</a>
+      </div>
+    </div>
+    <div class="hero-video">
+      <!-- Replace conceptual box with real photo -->
+      <div class="hero-video-box" style="padding:0; height:auto;">
+        <div class="hero-video-badge">Kiosk demo</div>
+        <div class="hero-video-step">1. Tap  2. Scan QR  3. Pay  4. Sip</div>
+        <img src="Index page image1.png" alt="Customer using fresh orange juice vending machine" style="width:100%; height:auto; display:block; border-radius:12px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Why Fresh Orange Juice Matters</h2>
+  <p class="section-subtitle">
+    ZestVend focuses on real fruit, not packaged sugar drinks. Our kiosks promote healthier choices in offices, malls, gyms and campuses.
+  </p>
+  <div class="benefits-grid">
+    <div class="card">
+      <span class="pill">Health</span>
+      <h3>Vitamin-rich immunity support</h3>
+      <p>
+        Fresh orange juice is naturally rich in vitamin C and plant compounds that support 
+        immunity, skin health and overall wellness when consumed as part of a balanced diet.
+      </p>
+    </div>
+    <div class="card">
+      <span class="pill">Energy</span>
+      <h3>Natural energy on-the-go</h3>
+      <p>
+        A cup of fresh juice offers quick hydration and natural fruit sugars, 
+        making it a smarter pick-me-up compared to fizzy or heavily processed drinks.
+      </p>
+    </div>
+    <div class="card">
+      <span class="pill">Hygiene</span>
+      <h3>Sealed, contact-minimized preparation</h3>
+      <p>
+        The squeezing and dispensing happens inside a closed machine, 
+        reducing handling and helping maintain consistent hygiene compared to open juice counters.
+      </p>
+    </div>
+    <div class="card">
+      <span class="pill">Convenience</span>
+      <h3>24/7 self-service kiosks</h3>
+      <p>
+        Our offline vending machines stay available beyond typical shop hours, 
+        offering a quick, guided experience through a simple touchscreen interface.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="section">
+  <h2>How the ZestVend Kiosk Works</h2>
+  <p class="section-subtitle">
+    A simple four-step experience for your customers – designed to be intuitive, fast and reliable.
+  </p>
+  <div class="how-grid">
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3>Select juice on touchscreen</h3>
+      <p>
+        The customer chooses fresh orange juice on the kiosk screen and confirms the order amount.
+      </p>
+    </div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3>Dynamic QR for payment</h3>
+      <p>
+        The machine generates a unique QR code. The customer scans it using any UPI app 
+        or supported payment method.
+      </p>
+    </div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <h3>Secure payment confirmation</h3>
+      <p>
+        Once the payment gateway or UPI confirms the transaction, 
+        the machine automatically starts the squeezing cycle.
+      </p>
+    </div>
+    <div class="step">
+      <div class="step-number">4</div>
+      <h3>Fresh juice dispensed</h3>
+      <p>
+        Oranges are freshly squeezed inside the machine and the juice is dispensed into the cup, 
+        ready for the customer to enjoy.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      © ZestVend 2025 • All rights reserved.
+    </div>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms & Conditions</a>
+      <a href="refund.html">Refund & Cancellation</a>
+      <a href="contact.html">Support & Grievance</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
